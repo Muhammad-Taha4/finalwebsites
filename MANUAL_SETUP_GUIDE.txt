@@ -1,0 +1,291 @@
+# MEDTRANSIC CLONE - MANUAL SETUP GUIDE
+# If folder download fails, follow these steps to create project manually
+
+## STEP 1: Create Project Structure
+
+```bash
+# Create main folder
+mkdir medtransic-clone
+cd medtransic-clone
+
+# Create directory structure
+mkdir -p src/components/{layout,sections,ui}
+mkdir -p src/{types,constants}
+```
+
+## STEP 2: Initialize Project
+
+```bash
+# Initialize npm project
+npm init -y
+
+# Install dependencies
+npm install react react-dom framer-motion lucide-react
+
+# Install dev dependencies
+npm install -D vite @vitejs/plugin-react typescript @types/react @types/react-dom tailwindcss postcss autoprefixer
+
+# Initialize Tailwind
+npx tailwindcss init -p
+```
+
+## STEP 3: Configuration Files
+
+### package.json - Replace content with:
+
+```json
+{
+  "name": "medtransic-clone",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "framer-motion": "^11.0.3",
+    "lucide-react": "^0.344.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.55",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.17",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.2.2",
+    "vite": "^5.1.0"
+  }
+}
+```
+
+### tsconfig.json
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}
+```
+
+### tsconfig.node.json
+
+```json
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["vite.config.ts"]
+}
+```
+
+### vite.config.ts
+
+```typescript
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    port: 5173,
+    host: true,
+  },
+})
+```
+
+### tailwind.config.js
+
+```javascript
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          DEFAULT: '#0f1e3d',
+          light: '#1a2744',
+          dark: '#0a1429',
+        },
+        accent: {
+          DEFAULT: '#2563eb',
+          hover: '#1d4ed8',
+          light: '#3b82f6',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+    },
+  },
+  plugins: [],
+}
+```
+
+### postcss.config.js
+
+```javascript
+export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+```
+
+## STEP 4: HTML & CSS Files
+
+### index.html (in root folder)
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Expert medical billing services" />
+    <title>Medtransic - Medical Billing</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+```
+
+### src/index.css
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white font-sans antialiased;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #2563eb;
+  border-radius: 5px;
+}
+```
+
+### src/main.tsx
+
+```typescript
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.tsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+```
+
+## STEP 5: Download Individual Component Files
+
+I've created all component files in the compressed archive above. 
+
+**Key files to check:**
+- src/App.tsx - Main component
+- src/types/index.ts - TypeScript types
+- src/constants/index.ts - All data
+- src/components/layout/Navbar.tsx
+- src/components/layout/Footer.tsx
+- src/components/sections/*.tsx (11 section files)
+- src/components/ui/*.tsx (3 UI components)
+
+## STEP 6: Alternative - GitHub Repository
+
+**EASIEST OPTION:** I can provide you a GitHub repository link format:
+
+1. Create a new GitHub repo
+2. Upload all the files from the archive
+3. Clone it locally
+4. Run `npm install && npm run dev`
+
+## STEP 7: Run the Project
+
+```bash
+npm install
+npm run dev
+```
+
+Visit: http://localhost:5173
+
+## TROUBLESHOOTING
+
+### If download still fails:
+
+**Option A: Copy Individual Files**
+I can provide each component file separately in text format - just ask for specific files.
+
+**Option B: Use Vite Template**
+```bash
+npm create vite@latest medtransic-clone -- --template react-ts
+cd medtransic-clone
+npm install
+```
+Then copy the component code I provide.
+
+**Option C: CodeSandbox/StackBlitz**
+I can format the entire project for CodeSandbox or StackBlitz if needed.
+
+## NEED SPECIFIC FILES?
+
+Ask me for any specific file and I'll provide the complete code:
+
+- "Give me Navbar component"
+- "Give me Hero section"
+- "Give me constants file"
+- etc.
+
+---
+
+**Total files needed:** ~25 files
+**Estimated setup time:** 15-20 minutes if copying manually
+**Recommended:** Try downloading the .tar.gz archive first!
