@@ -46,14 +46,7 @@ export const Hero: React.FC = () => {
                             </a>
                         </div>
 
-                        <div className="flex items-center gap-8 border-t border-white/10 pt-8">
-                            <div className="grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
-                                <span className="text-white font-black text-xl tracking-tighter italic">USA NEWS</span>
-                            </div>
-                            <div className="grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
-                                <span className="text-white font-black text-xl tracking-tighter italic uppercase">Digital Journal</span>
-                            </div>
-                        </div>
+
                     </motion.div>
 
                     <motion.div
