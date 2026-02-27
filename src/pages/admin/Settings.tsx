@@ -8,7 +8,7 @@ export default function AdminSettings() {
         siteName: 'Cure Bridge',
         siteEmail: 'Info@curebridgercm.com',
         sitePhone: '(738) 201-1202',
-        address: '123 Medical Plaza, Suite 400, New York, NY 10001',
+        address: '1209 MOUNTAIN ROAD PL NE STE R, ALBUQUERQUE, NM 87110',
         facebook: 'https://facebook.com/curebridge',
         twitter: 'https://twitter.com/curebridge',
         linkedin: 'https://linkedin.com/company/curebridge',

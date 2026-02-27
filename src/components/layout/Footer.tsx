@@ -114,7 +114,7 @@ export const Footer: React.FC = () => {
                         <ul className="flex flex-col gap-4 text-gray-400 text-sm mb-8">
                             <li className="flex items-start gap-3">
                                 <MapPin size={18} className="text-accent flex-shrink-0" />
-                                <span>123 Medical Plaza, Suite 400<br />New York, NY 10001</span>
+                                <span>1209 MOUNTAIN ROAD PL NE STE R<br />ALBUQUERQUE, NM 87110</span>
                             </li>
                             <a href="tel:+17382011202" className="flex items-center gap-3 hover:text-white transition-colors">
                                 <Phone size={18} className="text-accent flex-shrink-0" />

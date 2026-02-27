@@ -195,8 +195,8 @@ const Contact: React.FC = () => {
                                 </div>
                                 <div>
                                     <h3 className="text-xl font-black text-primary mb-2">Office</h3>
-                                    <p className="text-gray-600 font-medium mb-1">123 Medical Plaza, Suite 400</p>
-                                    <p className="text-gray-600 font-medium mb-2">New York, NY 10001</p>
+                                    <p className="text-gray-600 font-medium mb-1">1209 MOUNTAIN ROAD PL NE STE R</p>
+                                    <p className="text-gray-600 font-medium mb-2">ALBUQUERQUE, NM 87110</p>
                                     <div className="flex items-center gap-2 text-sm text-gray-500">
                                         <Clock size={16} />
                                         <span>Mon-Fri: 8:00 AM - 6:00 PM EST</span>
